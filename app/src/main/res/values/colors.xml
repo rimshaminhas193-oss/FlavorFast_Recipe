@@ -2,5 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="orange">#FF5722</color>
+    <color name="bright_orange">#3C2F2F</color>
+    <color name="dark_emerald">#0B4F3A</color>
+    <color name="gold">#F7E4AD</color>
+    <color name="gold_skin">#3C2F2F</color>
+    <color name="peach">#FFBA95</color>
+    <color name="deep_grey"> #595959</color>
+
+
+
+    <color name="hint_text_color">#0B4F3A</color>
+
 </resources>

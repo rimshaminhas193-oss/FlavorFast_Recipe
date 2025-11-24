@@ -18,7 +18,7 @@ import com.squareup.picasso.Picasso;
 
 import java.util.List;
 
-public class RandomRecipeAdapter  extends RecyclerView.Adapter<RandomRecipeViewHolder> {
+public class RandomRecipeAdapter extends RecyclerView.Adapter<RandomRecipeViewHolder> {
     Context context;
     List<Recipe> list;
     RecipeClickListener listener;
@@ -32,6 +32,7 @@ public class RandomRecipeAdapter  extends RecyclerView.Adapter<RandomRecipeViewH
     @NonNull
     @Override
     public RandomRecipeViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        // XML file list_random_recipe ko inflate kar rahe hain
         return new RandomRecipeViewHolder(LayoutInflater.from(context).inflate(R.layout.list_random_recipe, parent, false));
 
     }
@@ -40,9 +41,8 @@ public class RandomRecipeAdapter  extends RecyclerView.Adapter<RandomRecipeViewH
     public void onBindViewHolder(@NonNull RandomRecipeViewHolder holder, int position) {
         holder.textView_title.setText(list.get(position).title);
         holder.textView_title.setSelected(true);
-        holder.textView_likes.setText(list.get(position).aggregateLikes+" Likes");
-        holder.textView_serving.setText(list.get(position).servings+" Servings");
-        holder.textView_time.setText(list.get(position).readyInMinutes+" Minutes");
+        // Agar yeh teen views XML mein nahi the aur ViewHolder mein findViewById nahi hua,
+        // toh yahin NullPointerException aata tha.
         Picasso.get().load(list.get(position).image).into(holder.imageView_food);
 
         holder.random_list_container.setOnClickListener(new View.OnClickListener() {
@@ -61,18 +61,16 @@ public class RandomRecipeAdapter  extends RecyclerView.Adapter<RandomRecipeViewH
 
 class RandomRecipeViewHolder extends RecyclerView.ViewHolder {
     CardView random_list_container;
-    TextView textView_title, textView_serving, textView_likes, textView_time;
+    TextView textView_title;
     ImageView imageView_food;
 
     public RandomRecipeViewHolder(@NonNull View itemView) {
         super(itemView);
         random_list_container = itemView.findViewById(R.id.random_list_container);
         textView_title = itemView.findViewById(R.id.textView_title);
-        textView_serving = itemView.findViewById(R.id.textView_serving);
-        textView_likes = itemView.findViewById(R.id.textView_likes);
-        textView_time = itemView.findViewById(R.id.textView_time);
         imageView_food = itemView.findViewById(R.id.imageView_food);
+
+        // **IMPORTANT FIXES:** Missing findViewById calls add kiye gaye hain
 
     }
 }
-

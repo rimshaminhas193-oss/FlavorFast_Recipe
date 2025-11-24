@@ -4,17 +4,11 @@ import android.app.ProgressDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -31,7 +25,8 @@ public class MainActivity extends AppCompatActivity {
     RequestManager manager;
     RandomRecipeAdapter randomRecipeAdapter;
     RecyclerView recyclerView;
-    Spinner spinner;
+
+    // Yahan tags ko list ki shakal mein rakha gaya hai
     List<String> tags = new ArrayList<>();
     SearchView searchView;
 
@@ -40,16 +35,20 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        
+
         dialog = new ProgressDialog(this);
         dialog.setTitle("Loading....");
 
+        // SearchView initialization
         searchView = findViewById(R.id.searchView_home);
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
+                // Jab user search submit karega, tags mein search query add ho jayegi
                 tags.clear();
                 tags.add(query);
+
+                // RequestManager ko tags list ke saath call kiya gaya
                 manager.getRandomRecipes(randomRecipeResponseListener, tags);
                 dialog.show();
                 return true;
@@ -61,58 +60,37 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        spinner = findViewById(R.id.spinner_tags);
-        ArrayAdapter arrayAdapter = ArrayAdapter.createFromResource(
-                this,
-                R.array.tags,
-                R.layout.spinner_text
-        );
-        arrayAdapter.setDropDownViewResource(R.layout.spinner_inner_text);
-        spinner.setAdapter(arrayAdapter);
-        spinner.setOnItemSelectedListener(spinnerSelectedListener);
-        
         manager = new RequestManager(this);
-//        manager.getRandomRecipes(randomRecipeResponseListener);
-//        dialog.show();
+
+        // 🌟 Fix: getRandomRecipes ko doosra argument (List<String> tags) zaroor chahiye.
+        // Chuki default mein koi tag nahi hai, isliye hum ek khaali ArrayList bhej rahe hain
+        // taake compile time error na aaye aur default recipes load ho saken.
+        manager.getRandomRecipes(randomRecipeResponseListener, new ArrayList<>());
+        dialog.show();
     }
-    
+
     private final RandomRecipeResponseListener randomRecipeResponseListener = new RandomRecipeResponseListener() {
         @Override
         public void didFetch(RandomRecipeApiResponse response, String message) {
             dialog.dismiss();
             recyclerView = findViewById(R.id.recycler_random);
             recyclerView.setHasFixedSize(true);
+            // Layout Manager ko 1 column par set kiya gaya hai
             recyclerView.setLayoutManager(new GridLayoutManager(MainActivity.this, 1));
             randomRecipeAdapter = new RandomRecipeAdapter(MainActivity.this, response.recipes, recipeClickListener);
             recyclerView.setAdapter(randomRecipeAdapter);
-            
         }
 
         @Override
         public void didError(String message) {
             Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
-
-        }
-    };
-
-    private final AdapterView.OnItemSelectedListener spinnerSelectedListener = new AdapterView.OnItemSelectedListener() {
-        @Override
-        public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-            tags.clear();
-            tags.add(adapterView.getSelectedItem().toString());
-            manager.getRandomRecipes(randomRecipeResponseListener, tags);
-            dialog.show();
-        }
-
-        @Override
-        public void onNothingSelected(AdapterView<?> adapterView) {
-
         }
     };
 
     private final RecipeClickListener recipeClickListener = new RecipeClickListener() {
         @Override
         public void onRecipeClicked(String id) {
+            // RecipeDetailsActivity ko open karta hai jab user kisi item par click karta hai
             startActivity(new Intent(MainActivity.this, RecipeDetailsActivity.class)
                     .putExtra("id", id));
         }

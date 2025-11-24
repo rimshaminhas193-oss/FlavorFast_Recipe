@@ -6,13 +6,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/orange"
+    android:background="@color/gold"
     tools:context=".RecipeDetailsActivity">
 
 
     <androidx.appcompat.widget.Toolbar
         app:title="Recipe Details"
-        app:titleTextColor="@color/white"
+        app:titleTextColor="@color/deep_grey"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize" />
     <ScrollView
@@ -30,7 +30,7 @@
                 android:text="Recipe Name"
                 android:textSize="20sp"
                 android:gravity="center"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_grey"
                 android:padding="8dp"
                 android:textStyle="bold"
                 android:layout_width="match_parent"
@@ -38,7 +38,7 @@
             <TextView
                 android:id="@+id/textView_meal_source"
                 android:text="Source"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_grey"
                 android:textSize="14sp"
                 android:gravity="center"
                 android:padding="8dp"
@@ -55,7 +55,7 @@
                 android:id="@+id/textView_meal_summary"
                 android:text="Summary"
                 android:textSize="14sp"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_grey"
                 android:maxLines="6"
                 android:textStyle="normal"
                 android:padding="8dp"
@@ -70,7 +70,7 @@
             <TextView
                 android:text="Similar Recipes"
                 android:textStyle="bold"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_grey"
                 android:textSize="18sp"
                 android:padding="8dp"
                 android:gravity="center"
@@ -84,7 +84,7 @@
             <TextView
                 android:text="Ingredients"
                 android:textStyle="bold"
-                android:textColor="@color/white"
+                android:textColor="@color/deep_grey"
                 android:textSize="18sp"
                 android:padding="8dp"
                 android:gravity="center"

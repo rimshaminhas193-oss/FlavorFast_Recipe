@@ -119,7 +119,7 @@ public class RequestManager {
                 @Query("apiKey") String apiKey,
                 @Query("number") String number,
                 @Query("include-tags") List<String> tags
-                );
+        );
 
     }
 
